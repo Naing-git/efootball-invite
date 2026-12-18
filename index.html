@@ -312,6 +312,9 @@
       :root[data-theme="dark"] .mchip.slots-full { color: #ff8a8a; }
       .svc-card.is-full { opacity: .72; }
       .pay-row { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+      .pay-toggle { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+      .pay-body { display: none; margin-top: 12px; }
+      .pay-body.open { display: block; }
       .pay-label { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px; }
       html[data-lang="my"] .pay-label { letter-spacing: 0; text-transform: none; font-size: 14px; }
       .pay-badges { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -835,6 +838,8 @@
             full: "Full",
             order: "Order on Telegram",
             payLabel: "Pay with",
+            payShow: "Show payment accounts \u25BE",
+            payHide: "Hide payment accounts \u25B4",
             payNote: "Pay to Naing Htay Zaw — 09428998811 with KPay or WavePay, then tap Order — Telegram opens with your order text ready to send.",
             toastCode: "Code copied — see you in-game",
             toastOrder: "Opening Telegram… your order text is ready — just tap Send there.",
@@ -876,6 +881,8 @@
             full: "ပြည့်သွားပါပြီ",
             order: "Telegram မှာ မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
+            payShow: "ငွေလွှဲအကောင့်များ ကြည့်ရန် \u25BE",
+            payHide: "ငွေလွှဲအကောင့်များ ပိတ်ရန် \u25B4",
             payNote: "KPay / WavePay နဲ့ Naing Htay Zaw — 09428998811 ကို ငွေလွှဲပြီး Order နှိပ်ပါ — Telegram ပွင့်လာပြီး မှာယူစာ အဆင်သင့် ပေါ်နေမယ်။",
             toastCode: "Code ကူးပြီးပါပြီ — ဂိမ်းထဲမှာ တွေ့ကြမယ်",
             toastOrder: "Telegram ဖွင့်နေပါတယ်… မှာယူစာ အဆင်သင့်ပါ — Send နှိပ်ပြီး မှာယူပါ။",
@@ -1043,16 +1050,25 @@
               + '<span class="mchip">' + clockSvg + s.doneWithin(t.days) + '</span>'
               + '<span class="mchip ' + slotsClass + '">' + usersSvg + slotsText + '</span>'
               + '</div>'
-              + '<div class="pay-row"><p class="pay-label">' + s.payLabel + '</p>'
+              + '<div class="pay-row"><button class="pay-toggle" type="button" data-paytoggle>' + s.payShow + '</button>'
+              + '<div class="pay-body"><p class="pay-label">' + s.payLabel + '</p>'
               + '<div class="pay-badges">'
               + '<span class="pay-badge kpay"><span class="dotp"></span>KPay <span class="pay-name">' + CONFIG.payName + '</span> <span class="pay-num">' + CONFIG.phone + '</span></span>'
               + '<span class="pay-badge wave"><span class="dotp"></span>WavePay <span class="pay-name">' + CONFIG.payName + '</span> <span class="pay-num">' + CONFIG.phone + '</span></span>'
-              + '</div><p class="pay-note">' + s.payNote + '</p></div>'
+              + '</div><p class="pay-note">' + s.payNote + '</p></div></div>'
               + '<button class="order-btn" type="button" data-order="' + i + '"' + (isFull ? " disabled" : "") + '>'
               + (isFull ? s.full : (msgSvg + s.order))
               + '</button></article>';
           }
           grid.innerHTML = html;
+          var ptoggles = grid.querySelectorAll("[data-paytoggle]");
+          for (var k = 0; k < ptoggles.length; k++) {
+            ptoggles[k].addEventListener("click", function () {
+              var body = this.nextElementSibling;
+              var open = body.classList.toggle("open");
+              this.textContent = open ? S().payHide : S().payShow;
+            });
+          }
           var btns = grid.querySelectorAll("[data-order]");
           for (var j = 0; j < btns.length; j++) {
             (function (btn) {
