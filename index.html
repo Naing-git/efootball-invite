@@ -810,7 +810,6 @@
              was suspended, so Telegram is now the order contact. */
           telegramUrl: "https://t.me/itzm3rei",
           telegramUsername: "itzm3rei",
-          messengerUrl: "https://m.me/nainghub",
           /* Payment + fast-contact number — KPay, WavePay, Viber,
              WhatsApp and normal calls all use this one number. */
           phone: "09428998811",
@@ -837,7 +836,7 @@
             slotsLeft: function (n) { return n === 1 ? "1 slot left" : n + " slots left"; },
             slotsUnlimited: "Unlimited slots · Always available",
             full: "Full",
-            order: "Order on Telegram", orderMessenger: "Order on Messenger",
+            order: "Order on Telegram",
             payLabel: "Pay with",
             payShow: "Show payment accounts \u25BE",
             payHide: "Hide payment accounts \u25B4",
@@ -880,7 +879,7 @@
             slotsLeft: function (n) { return "နေရာ " + n + " နေရာ ကျန်သေးတယ်"; },
             slotsUnlimited: "နေရာ အကန့်အသတ်မရှိ · အမြဲရနိုင်တယ်",
             full: "ပြည့်သွားပါပြီ",
-            order: "Telegram မှာ မှာမယ်", orderMessenger: "Messenger မှာ မှာမယ်",
+            order: "Telegram မှာ မှာမယ်",
             payLabel: "ငွေပေးချေရန်",
             payShow: "ငွေလွှဲအကောင့်များ ကြည့်ရန် \u25BE",
             payHide: "ငွေလွှဲအကောင့်များ ပိတ်ရန် \u25B4",
@@ -1059,9 +1058,7 @@
               + '</div><p class="pay-note">' + s.payNote + '</p></div></div>'
               + '<button class="order-btn" type="button" data-order="' + i + '"' + (isFull ? " disabled" : "") + '>'
               + (isFull ? s.full : (msgSvg + s.order))
-              + '</button>'
-              + (isFull ? '' : '<button class="order-btn" type="button" data-order-messenger="' + i + '" style="margin-top:8px;background:#0084ff">' + msgSvg + s.orderMessenger + '</button>')
-              + '</article>';
+              + '</button></article>';
           }
           grid.innerHTML = html;
           var ptoggles = grid.querySelectorAll("[data-paytoggle]");
@@ -1092,20 +1089,6 @@
                 openTelegram(msg);
               });
             })(btns[j]);
-          }
-          var mbtns = grid.querySelectorAll("[data-order-messenger]");
-          for (var m = 0; m < mbtns.length; m++) {
-            (function (btn) {
-              btn.addEventListener("click", function () {
-                var t = tiers[Number(btn.getAttribute("data-order-messenger"))];
-                if (!t || t.slots === 0) return;
-                var msg = S().orderMsg(t);
-                fallbackCopy(msg);
-                if (navigator.clipboard && navigator.clipboard.writeText) { try { navigator.clipboard.writeText(msg).catch(function () {}); } catch (e) {} }
-                showToast(lang === "my" ? "Messenger ဖွင့်နေပါတယ်… မှာယူစာ ကူးထားပြီးပြီ၊ paste လုပ်ပြီး ပို့ပါ။" : "Opening Messenger… order text copied, paste and send.");
-                try { var w = window.open(CONFIG.messengerUrl, "_blank", "noopener"); if (!w) navigateTo(CONFIG.messengerUrl); } catch (e) { navigateTo(CONFIG.messengerUrl); }
-              });
-            })(mbtns[m]);
           }
         }
 
